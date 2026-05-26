@@ -1,0 +1,6 @@
+node_modules/
+.env
+uploads/
+generated/
+chatgpt-chrome-profile/
+*.log

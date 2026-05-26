@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>电商图片生成面板</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <form id="generateForm" class="control-panel">
+          <div class="brand-row">
+            <div>
+              <h1>电商图片生成面板</h1>
+              <p id="statusText">本地服务检测中...</p>
+            </div>
+            <span id="modeBadge" class="badge">LOCAL</span>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="生成模式">
+            <button class="mode-tab is-active" type="button" data-mode="suite">套图/详情页</button>
+            <button class="mode-tab" type="button" data-mode="single">单张图片</button>
+          </div>
+          <input id="outputModeInput" name="outputMode" type="hidden" value="suite" />
+
+          <section id="suiteFields" class="mode-page is-active">
+            <label>
+              <span>生图模板</span>
+              <select id="categorySelect" name="category"></select>
+            </label>
+
+            <label>
+              <span>产品标题</span>
+              <input id="titleInput" name="title" type="text" placeholder="例如：奔富寇兰山红葡萄酒 750ml 6瓶整箱装" />
+            </label>
+
+            <label>
+              <span>简单描述</span>
+              <textarea id="descriptionInput" name="description" rows="4" placeholder="产地、规格、包装、卖点、适用场景"></textarea>
+            </label>
+
+            <div class="grid-two">
+              <label>
+                <span>品牌风格</span>
+                <input name="style" type="text" placeholder="高级、商务、清新、母婴安全感..." />
+              </label>
+              <label>
+                <span>目标人群</span>
+                <input name="audience" type="text" placeholder="商务客户、家庭用户、宝妈..." />
+              </label>
+            </div>
+
+            <fieldset>
+              <legend>生成内容</legend>
+              <div id="presetList" class="preset-list"></div>
+            </fieldset>
+          </section>
+
+          <section id="singleFields" class="mode-page">
+            <label>
+              <span>单张图片提示词</span>
+              <textarea id="singlePromptInput" name="singlePrompt" rows="8" placeholder="直接描述你要生成的单张图片，例如：以上传红酒为主体，生成一张商务节庆送礼场景图，深红与金色高级背景，礼盒和酒瓶居中，柔和商业摄影光线。"></textarea>
+            </label>
+          </section>
+
+          <label class="upload-box" for="photoInput">
+            <input id="photoInput" name="photos" type="file" accept="image/png,image/jpeg,image/webp" multiple required />
+            <span>上传产品实拍图</span>
+            <strong id="fileName">可上传 1-2 张 JPG / PNG / WEBP，单张最大 50MB</strong>
+          </label>
+          <div id="photoPreviewList" class="photo-preview-list"></div>
+
+          <div class="grid-two">
+            <label>
+              <span>质量</span>
+              <select name="quality">
+                <option value="medium">标准</option>
+                <option value="high">高质量</option>
+                <option value="low">快速</option>
+              </select>
+            </label>
+            <button id="submitButton" type="submit">生成提示词</button>
+          </div>
+        </form>
+
+        <section class="result-panel">
+          <div class="result-head">
+            <h2>生成结果</h2>
+            <div class="result-actions">
+              <button id="resetChat" type="button">手动新对话</button>
+              <button id="refreshHistory" type="button">刷新历史</button>
+              <button id="downloadAll" type="button" disabled>下载全部</button>
+            </div>
+          </div>
+          <div id="progressBox" class="progress-box" hidden>
+            <div class="progress-row">
+              <span class="spinner"></span>
+              <strong id="progressTitle">正在处理</strong>
+            </div>
+            <div class="progress-track">
+              <span id="progressBar"></span>
+            </div>
+            <p id="progressText">正在准备上传参考图...</p>
+          </div>
+          <div id="emptyState" class="empty-state">
+            <span>选择品类模板，上传 1-2 张实拍图并填写标题后，生成结果会显示在这里。</span>
+          </div>
+          <div id="results" class="results"></div>
+          <section class="history-section">
+            <div class="history-head">
+              <h2>生成历史</h2>
+              <span id="historyCount">0 张</span>
+            </div>
+            <div id="historyGrid" class="history-grid"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
